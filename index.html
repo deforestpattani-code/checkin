@@ -107,13 +107,39 @@ function toast(text, ok) {
   m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', 4500);
 }
 
-async function api(action, data) {
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action, idToken }, data || {}))
+// เรียกระบบหลังบ้านแบบ JSONP (โหลดเป็นสคริปต์ — ไม่ติด CORS ใน LINE บน iPhone/Android)
+function jsonp(payload) {
+  return new Promise((ok, fail) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e6);
+    const s = document.createElement('script');
+    const t = setTimeout(() => done(new Error('ระบบตอบช้าเกินไป ลองใหม่อีกครั้ง')), 30000);
+    function done(err, data) {
+      clearTimeout(t); delete window[cb]; s.remove();
+      err ? fail(err) : ok(data);
+    }
+    window[cb] = (data) => done(null, data);
+    s.onerror = () => done(new Error('เชื่อมต่อระบบหลังบ้านไม่ได้ — แจ้ง HR'));
+    s.src = API_URL + '?cb=' + cb + '&p=' + encodeURIComponent(JSON.stringify(payload));
+    document.body.appendChild(s);
   });
-  return res.json();
+}
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function api(action, data) {
+  const payload = Object.assign({ action, idToken }, data || {});
+  if (action !== 'clock' && action !== 'request') return jsonp(payload);
+  // ข้อมูลใหญ่ (รูป/ข้อความ): ส่ง POST แบบไม่อ่านคำตอบ แล้วถามผลด้วยรหัสอ้างอิง
+  payload.nonce = Date.now().toString(36) + Math.random().toString(36).slice(2);
+  try {
+    await fetch(API_URL, { method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+  } catch (e) { /* ส่งไปแล้วแต่เบราว์เซอร์อ่านคำตอบไม่ได้ — ถามผลต่อด้านล่าง */ }
+  for (let i = 0; i < 12; i++) {
+    const r = await jsonp({ action: 'result', nonce: payload.nonce });
+    if (!r.pending) return r;
+    await sleep(1500);
+  }
+  return { ok: false, msg: 'ยังไม่ได้รับผลจากระบบ ตรวจในรายการ "วันนี้กดแล้ว" ก่อนกดซ้ำ' };
 }
 
 function distance(lat1, lng1, lat2, lng2) {
