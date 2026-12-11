@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ลงเวลาพนักงาน — ROTI DE FOREST ปัตตานี</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root { --green:#06c755; --red:#e5483d; --ink:#1f2328; --mute:#6b7280; --line:#e5e7eb; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Sarabun","Noto Sans Thai",sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:480px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  h1 { font-size:18px; margin:0 0 4px; } h2 { font-size:16px; margin:0 0 10px; }
+  .mute { color:var(--mute); font-size:14px; }
+  .me { display:flex; gap:12px; align-items:center; }
+  .me img { width:56px; height:56px; border-radius:50%; object-fit:cover; background:#ddd; }
+  .shift { font-size:22px; font-weight:700; margin:6px 0 2px; }
+  .row { display:flex; gap:10px; }
+  button { font:inherit; border:0; border-radius:12px; padding:14px; font-size:17px; font-weight:700; width:100%; cursor:pointer; }
+  button:disabled { opacity:.4; }
+  .in { background:var(--green); color:#fff; } .out { background:var(--red); color:#fff; }
+  .ghost { background:#fff; border:1px solid var(--line); color:var(--ink); font-weight:600; font-size:15px; padding:11px; }
+  .photo { width:100%; aspect-ratio:3/4; border-radius:12px; background:#eef0f3; display:flex; align-items:center; justify-content:center;
+           color:var(--mute); overflow:hidden; margin-bottom:10px; }
+  .photo img { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+  .gps { padding:10px 12px; border-radius:10px; font-size:15px; margin-bottom:10px; }
+  .ok { background:#e8f8ee; color:#0a7a35; } .bad { background:#fdecea; color:#b42318; } .wait { background:#f1f3f5; color:var(--mute); }
+  .logs div { padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; } .logs div:last-child { border:0; }
+  select, input, textarea { font:inherit; width:100%; padding:11px; border:1px solid var(--line); border-radius:10px; margin:4px 0 10px; background:#fff; }
+  .msg { position:fixed; left:16px; right:16px; bottom:20px; max-width:448px; margin:0 auto; padding:14px; border-radius:12px; color:#fff;
+         font-size:16px; text-align:center; display:none; z-index:9; }
+  .hidden { display:none; }
+  .spin { text-align:center; padding:40px 0; color:var(--mute); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loading" class="spin">กำลังโหลด…</div>
+
+  <!-- ยังไม่ผูกชื่อ -->
+  <div id="regBox" class="card hidden">
+    <h1>ยืนยันตัวตนครั้งแรก</h1>
+    <p class="mute">เลือกชื่อของคุณ (ทำครั้งเดียว — ถ้าเลือกผิดให้แจ้งผู้จัดการ)</p>
+    <select id="regSel"></select>
+    <button id="regBtn" class="in">ยืนยันว่าเป็นฉัน</button>
+  </div>
+
+  <!-- หน้าหลัก -->
+  <div id="main" class="hidden">
+    <div class="card">
+      <div class="me">
+        <img id="pic" alt="">
+        <div>
+          <h1 id="name"></h1>
+          <div class="mute" id="dept"></div>
+        </div>
+      </div>
+      <div class="mute" style="margin-top:12px" id="today"></div>
+      <div class="shift" id="shift"></div>
+      <div class="mute" id="shiftText"></div>
+    </div>
+
+    <div class="card">
+      <div id="gps" class="gps wait">กำลังหาตำแหน่ง GPS…</div>
+      <div class="photo" id="photoBox">ยังไม่ได้ถ่ายเซลฟี่</div>
+      <input type="file" id="cam" accept="image/*" capture="user" class="hidden">
+      <button class="ghost" id="camBtn">📷 ถ่ายเซลฟี่</button>
+      <div class="row" style="margin-top:10px">
+        <button class="in" id="inBtn" disabled>เข้างาน</button>
+        <button class="out" id="outBtn" disabled>ออกงาน</button>
+      </div>
+      <p class="mute" style="margin:10px 0 0">ต้องถ่ายเซลฟี่และอยู่ในร้านก่อน ปุ่มจึงจะกดได้</p>
+    </div>
+
+    <div class="card">
+      <h2>วันนี้กดแล้ว</h2>
+      <div class="logs" id="logs"><div class="mute">ยังไม่มี</div></div>
+    </div>
+
+    <div class="card">
+      <button class="ghost" id="reqToggle">✏️ ขอแก้เวลา (ลืมกด / กดไม่ได้)</button>
+      <div id="reqBox" class="hidden" style="margin-top:12px">
+        <label class="mute">วันที่</label><input type="date" id="rqDate">
+        <label class="mute">เข้า/ออก</label>
+        <select id="rqType"><option value="in">เข้างาน</option><option value="out">ออกงาน</option></select>
+        <label class="mute">เวลาจริง</label><input type="time" id="rqTime">
+        <label class="mute">เหตุผล</label><textarea id="rqReason" rows="2" placeholder="เช่น ลืมกดออก / GPS ไม่ขึ้น"></textarea>
+        <button class="in" id="rqBtn">ส่งคำขอให้ผู้จัดการ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+
+<script>
+// ===== ตั้งค่า (สร้างให้แล้ว ไม่ต้องแก้) =====
+const LIFF_ID = '2013127360-nCJ4rz1Y';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzU60TwM1clcMZarR9SY6LOB1FCnkDDTvcHzdgaC7a2coyAUDVEbnWn6cSq7FTXP8Tf/exec';
+// ===========================================
+
+const $ = (id) => document.getElementById(id);
+let idToken = '', me = null, pos = null, photo = '', busy = false;
+
+function toast(text, ok) {
+  const m = $('msg'); m.textContent = text; m.style.background = ok ? '#06c755' : '#e5483d';
+  m.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => m.style.display = 'none', 4500);
+}
+
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, idToken }, data || {}))
+  });
+  return res.json();
+}
+
+function distance(lat1, lng1, lat2, lng2) {
+  const R = 6371000, r = Math.PI / 180, dLat = (lat2 - lat1) * r, dLng = (lng2 - lng1) * r;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)));
+}
+
+function updateButtons() {
+  const near = pos && me && pos.dist <= me.branch.radius;
+  $('inBtn').disabled = $('outBtn').disabled = !(near && photo) || busy;
+}
+
+function watchGps() {
+  if (!navigator.geolocation) { $('gps').className = 'gps bad'; $('gps').textContent = 'เครื่องนี้ไม่รองรับ GPS'; return; }
+  navigator.geolocation.watchPosition((p) => {
+    const b = me.branch;
+    const d = distance(p.coords.latitude, p.coords.longitude, b.lat, b.lng);
+    pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, dist: d };
+    const g = $('gps');
+    if (d <= b.radius) { g.className = 'gps ok'; g.textContent = '✅ อยู่ในร้าน (ห่าง ' + d + ' ม.)'; }
+    else { g.className = 'gps bad'; g.textContent = '❌ อยู่นอกร้าน ห่าง ' + d + ' ม. (ต้องไม่เกิน ' + b.radius + ' ม.)'; }
+    updateButtons();
+  }, (e) => {
+    const g = $('gps'); g.className = 'gps bad';
+    g.textContent = e.code === 1 ? 'ไม่ได้อนุญาตตำแหน่ง — เปิด GPS และอนุญาตให้ LINE ใช้ตำแหน่ง แล้วเปิดใหม่'
+                                 : 'หาตำแหน่งไม่ได้ ลองออกมาใกล้ประตู/หน้าต่าง';
+  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+}
+
+// ย่อรูปให้เล็ก (ส่งเร็ว ประหยัดพื้นที่)
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 640 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.onerror = fail; img.src = url;
+  });
+}
+
+function renderMe() {
+  $('name').textContent = me.name; $('dept').textContent = me.code + ' · ' + (me.dept || '');
+  $('today').textContent = 'วันนี้ ' + me.today;
+  $('shift').textContent = me.shift ? 'กะ ' + me.shift : 'ไม่มีกะ';
+  $('shiftText').textContent = me.shiftText;
+  $('logs').innerHTML = me.logs.length
+    ? me.logs.map(l => '<div>' + (l.type === 'เข้า' ? '🟢 เข้างาน ' : '🔴 ออกงาน ') + l.time + ' น.</div>').join('')
+    : '<div class="mute">ยังไม่มี</div>';
+}
+
+async function clock(type) {
+  if (busy) return; busy = true; updateButtons();
+  const btn = type === 'in' ? $('inBtn') : $('outBtn'), label = btn.textContent;
+  btn.textContent = 'กำลังบันทึก…';
+  try {
+    const r = await api('clock', { type, lat: pos.lat, lng: pos.lng, accuracy: pos.acc, photo });
+    if (r.ok) {
+      toast((type === 'in' ? 'เข้างาน ' : 'ออกงาน ') + r.time + ' น. บันทึกแล้ว', true);
+      me.logs.push({ type: type === 'in' ? 'เข้า' : 'ออก', time: r.time }); renderMe();
+      photo = ''; $('photoBox').innerHTML = 'ยังไม่ได้ถ่ายเซลฟี่';
+    } else toast(r.msg || 'บันทึกไม่สำเร็จ');
+  } catch (e) { toast('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'); }
+  btn.textContent = label; busy = false; updateButtons();
+}
+
+async function start() {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    idToken = liff.getIDToken();
+    const prof = await liff.getProfile().catch(() => ({}));
+    const r = await api('me');
+    $('loading').classList.add('hidden');
+    if (!r.ok) { $('loading').classList.remove('hidden'); $('loading').textContent = r.msg; return; }
+
+    if (!r.registered) {
+      $('regSel').innerHTML = '<option value="">— เลือกชื่อ —</option>' +
+        r.employees.map(e => '<option value="' + e.code + '">' + e.name + ' (' + (e.dept || '') + ')</option>').join('');
+      $('regBox').classList.remove('hidden');
+      $('regBtn').onclick = async () => {
+        const code = $('regSel').value; if (!code) return toast('กรุณาเลือกชื่อ');
+        const name = $('regSel').selectedOptions[0].textContent;
+        if (!confirm('ยืนยันว่าคุณคือ ' + name + ' ?')) return;
+        $('regBtn').disabled = true;
+        const x = await api('register', { code });
+        if (x.ok) location.reload(); else { toast(x.msg); $('regBtn').disabled = false; }
+      };
+      return;
+    }
+
+    me = r; if (prof.pictureUrl) $('pic').src = prof.pictureUrl;
+    renderMe(); $('main').classList.remove('hidden');
+    watchGps();
+
+    $('camBtn').onclick = () => $('cam').click();
+    $('cam').onchange = async (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      try { photo = await shrink(f); $('photoBox').innerHTML = '<img src="' + photo + '">'; }
+      catch (e) { toast('อ่านรูปไม่ได้ ลองถ่ายใหม่'); }
+      ev.target.value = ''; updateButtons();
+    };
+    $('inBtn').onclick = () => clock('in');
+    $('outBtn').onclick = () => clock('out');
+
+    const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    $('rqDate').value = today; $('rqDate').max = today;
+    $('reqToggle').onclick = () => $('reqBox').classList.toggle('hidden');
+    $('rqBtn').onclick = async () => {
+      const d = { date: $('rqDate').value, type: $('rqType').value, time: $('rqTime').value, reason: $('rqReason').value.trim() };
+      if (!d.date || !d.time || !d.reason) return toast('กรอกวันที่ เวลา และเหตุผลให้ครบ');
+      $('rqBtn').disabled = true;
+      const x = await api('request', d).catch(() => ({ ok: false, msg: 'เชื่อมต่อไม่ได้' }));
+      $('rqBtn').disabled = false;
+      if (x.ok) { toast('ส่งคำขอแล้ว รอผู้จัดการอนุมัติ', true); $('rqReason').value = ''; $('rqTime').value = ''; $('reqBox').classList.add('hidden'); }
+      else toast(x.msg);
+    };
+  } catch (e) {
+    $('loading').classList.remove('hidden');
+    $('loading').textContent = 'เปิดไม่สำเร็จ: ' + (e.message || e) + ' — กรุณาเปิดจากลิงก์ในกลุ่ม LINE';
+  }
+}
+start();
+</script>
+</body>
+</html>
