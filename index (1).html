@@ -107,12 +107,22 @@
   .myreq:last-child { border:0; } .myreq b { font-size:14.5px; } .myreq .mute { font-size:12.5px; }
   .st-wait { background:#fff4dd; color:#a36a00; } .st-ok { background:var(--okbg); color:var(--ok); } .st-no { background:var(--redbg); color:var(--red); }
 
+  /* quota */
+  .quota { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .qb { border-radius:16px; padding:12px 10px; background:#faf8f3; border:1.5px solid var(--line); text-align:center; }
+  .qb .n { font-size:28px; font-weight:700; line-height:1.1; color:var(--g700); }
+  .qb .n small { font-size:13px; color:var(--mute); font-weight:600; }
+  .qb .l { font-size:13px; font-weight:600; margin-top:2px; } .qb .s { font-size:11.5px; color:var(--mute); margin-top:2px; }
+  .bar { height:6px; background:#ece8de; border-radius:6px; margin:8px 2px 0; overflow:hidden; } .bar i { display:block; height:100%; background:var(--g600); border-radius:6px; }
+  .qb.off { opacity:.55; } .qb.low .n { color:var(--red); } .qb.low .bar i { background:var(--red); }
+  .rq.dis { opacity:.4; }
+
   /* sheet */
   .sheet-bg { position:fixed; inset:0; background:rgba(10,20,15,.45); z-index:30; opacity:0; pointer-events:none; transition:.2s; }
   .sheet-bg.show { opacity:1; pointer-events:auto; }
   .sheet { position:fixed; left:0; right:0; bottom:0; background:#fff; border-radius:26px 26px 0 0; z-index:31; padding:10px 20px calc(24px + env(safe-area-inset-bottom));
-    max-width:520px; margin:0 auto; transform:translateY(105%); transition:transform .25s ease; max-height:88vh; overflow:auto; }
-  .sheet.show { transform:none; }
+    max-width:520px; margin:0 auto; transform:translateY(105%); transition:transform .25s ease, visibility .25s; max-height:88vh; overflow:auto; visibility:hidden; }
+  .sheet.show { transform:none; visibility:visible; }
   .grab { width:44px; height:5px; border-radius:5px; background:#ddd; margin:4px auto 14px; }
   .sheet h3 { margin:0 0 14px; font-size:18px; }
   .primary { width:100%; padding:15px; border-radius:16px; background:var(--g700); color:#fff; font-weight:700; font-size:16px; }
@@ -144,6 +154,7 @@
   .tab { background:none; color:#9aa09b; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11.5px; font-weight:600; padding:4px 10px; flex:1; }
   .tab svg { width:24px; height:24px; }
   .tab.on { color:var(--g700); }
+  .tab { position:relative; } .tab .badge { position:absolute; top:0; right:24%; margin:0; }
   .badge { background:var(--red); color:#fff; border-radius:10px; font-size:10px; padding:1px 6px; margin-left:2px; }
 
   /* toast */
@@ -234,6 +245,10 @@
 
     <!-- คำขอ -->
     <section id="t-req" class="hidden">
+      <div class="card">
+        <h2>สิทธิ์การลาคงเหลือ</h2>
+        <div class="quota" id="quota"></div>
+      </div>
       <div class="card">
         <h2>ส่งคำขอ</h2>
         <div class="reqgrid">
@@ -436,7 +451,25 @@ function renderSched() {
       '<div><b>' + (x.shift === 'OFF' ? 'วันหยุด' : x.shift === 'ลา' ? 'ลา' : x.shift === '-' ? 'ยังไม่มีกะ' : 'กะ ' + esc(x.shift)) + '</b><br><span class="mute">' + esc(info.time ? info.time + ' น.' : '') + '</span></div></div>';
   }).join('');
 }
+function renderQuota() {
+  const q = me.quotas || [];
+  $('quota').innerHTML = q.map(x => {
+    const pct = x.quota ? Math.round(x.left / x.quota * 100) : 0;
+    return '<div class="qb' + (!x.allowed ? ' off' : x.left <= 1 ? ' low' : '') + '">' +
+      '<div class="n">' + (x.allowed ? x.left : '–') + '<small>/' + x.quota + '</small></div>' +
+      '<div class="l">' + esc(x.kind) + '</div>' +
+      '<div class="s">' + (x.allowed ? 'วันคงเหลือ ' + esc(x.per) : esc(x.note)) + '</div>' +
+      (x.allowed ? '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        (x.pending ? '<div class="s">รออนุมัติ ' + x.pending + ' วัน</div>' : '') : '') + '</div>';
+  }).join('');
+  q.forEach(x => {
+    const b = document.querySelector('.rq[data-k="' + x.kind + '"]');
+    if (b) b.classList.toggle('dis', !x.allowed || x.left <= 0);
+  });
+}
+
 function renderReqs() {
+  renderQuota();
   const st = (s) => s === 'อนุมัติ' ? 'st-ok' : s === 'ไม่อนุมัติ' ? 'st-no' : 'st-wait';
   $('myReqs').innerHTML = (me.myReqs || []).length ? me.myReqs.map(r =>
     '<div class="myreq"><div><b>' + esc(r.kind) + '</b><br><span class="mute">' + esc(r.when) + (r.detail ? ' · ' + esc(r.detail) : '') + '</span></div>' +
@@ -465,9 +498,12 @@ async function clock(type) {
 
 // ---------- คำขอ ----------
 function openSheet(kind) {
+  const q = (me.quotas || []).find(x => x.kind === kind);
+  if (q && !q.allowed) return toast(kind + ' ใช้ได้เฉพาะพนักงานรายเดือน');
+  if (q && q.left <= 0) return toast(kind + 'ใช้สิทธิ์ครบแล้ว (' + q.quota + ' วัน' + q.per + ')');
   reqKind = kind;
   const leave = ['ลาป่วย', 'ลากิจ', 'ลาพักร้อน', 'ขอหยุด'].includes(kind);
-  $('sheetTitle').textContent = kind === 'แก้เวลา' ? 'ขอแก้เวลา (ลืมกด / กดไม่ได้)' : kind === 'เปลี่ยนกะ' ? 'ขอเปลี่ยนกะ' : kind;
+  $('sheetTitle').textContent = kind === 'แก้เวลา' ? 'ขอแก้เวลา (ลืมกด / กดไม่ได้)' : kind === 'เปลี่ยนกะ' ? 'ขอเปลี่ยนกะ' : kind + (q ? ' · เหลือ ' + q.left + ' วัน' : '');
   $('fTo').classList.toggle('hidden', !leave);
   $('fShift').classList.toggle('hidden', kind !== 'เปลี่ยนกะ');
   $('fFix').classList.toggle('hidden', kind !== 'แก้เวลา');
