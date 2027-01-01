@@ -62,8 +62,8 @@
   /* shift */
   .shift { display:flex; align-items:center; gap:14px; }
   .sc { min-width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:18px; color:#fff; padding:0 8px; }
-  .sc-A { background:#c98a2e; } .sc-B { background:#6b5444; } .sc-C { background:#8a5a3c; }
+    font-weight:700; font-size:18px; color:#fff; padding:0 8px; background:#8a7a6e; }
+  .sc-A { background:#c98a2e; } .sc-D { background:#4f6b2a; } .sc-B { background:#6b5444; } .sc-C { background:#8a5a3c; }
   .sc-PT1, .sc-PT2, .sc-PT3 { background:#7d9a2e; } .sc-OFF { background:#a89c90; } .sc-ลา { background:#c4553f; } .sc-none { background:#d6cec4; }
   .shift .info b { font-size:17px; display:block; } .shift .info span { color:var(--mute); font-size:14px; }
   .pill { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:20px; font-size:12.5px; font-weight:600; }
@@ -167,6 +167,69 @@
   /* toast */
   .toast { position:fixed; left:16px; right:16px; bottom:calc(92px + env(safe-area-inset-bottom)); max-width:488px; margin:0 auto; padding:14px 16px;
     border-radius:14px; color:#fff; font-size:15px; font-weight:500; z-index:60; display:none; box-shadow:0 10px 30px rgba(0,0,0,.2); }
+
+  /* ===== หน้าผู้จัดการ (แยกหน้า) ===== */
+  .mhero { background:radial-gradient(120% 90% at 85% 0%,rgba(148,166,60,.28),transparent 60%),linear-gradient(160deg,var(--g700),var(--g900)); color:#fff; padding:14px 18px 60px; border-radius:0 0 28px 28px; }
+  .mtop { display:flex; align-items:center; justify-content:space-between; }
+  .mtop .hlogo { height:46px; }
+  .mback { background:rgba(255,255,255,.14); color:#fff; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:600; }
+  .mtitle { margin-top:10px; font-size:23px; font-weight:700; } .msub { opacity:.75; font-size:13px; }
+  .mwrap { margin-top:-42px; padding:0 14px; }
+  .seg2 { display:flex; background:#efe9e0; border-radius:12px; padding:4px; gap:4px; margin-bottom:12px; }
+  .seg2 button { flex:1; background:none; padding:9px; border-radius:9px; font-weight:600; color:var(--mute); font-size:14px; }
+  .seg2 button.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .wknav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .wknav button { width:42px; height:42px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-size:16px; color:var(--ink); flex:none; }
+  .wknav .lbl { flex:1; text-align:center; font-weight:700; font-size:15px; position:relative; }
+  .wknav .lbl small { display:block; font-weight:500; color:var(--mute); font-size:12px; }
+  .wknav .lbl input { position:absolute; inset:0; opacity:0; padding:0; }
+  .dstrip { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:6px; }
+  .dstrip button { border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:6px 0; color:var(--ink); }
+  .dstrip button span { display:block; font-size:11px; color:var(--mute); } .dstrip button b { font-size:16px; }
+  .dstrip button.td { border-color:var(--leaf); }
+  .dstrip button.on { background:var(--g800); border-color:var(--g800); color:#fff; } .dstrip button.on span { color:#e3d9cc; }
+  .grp { margin-top:16px; } .grp:first-child { margin-top:4px; }
+  .grp h4 { display:flex; align-items:center; gap:8px; margin:0 0 4px; font-size:14px; }
+  .grp h4 .n { margin-left:auto; color:var(--mute); font-weight:500; font-size:13px; }
+  .mini { min-width:36px; height:26px; border-radius:8px; font-size:12px; font-weight:700; color:#fff; display:inline-flex; align-items:center; justify-content:center; padding:0 6px; background:#8a7a6e; flex:none; }
+  .mini.sc-none { background:#e7e0d6; color:#9a8e82; }
+  .prow { display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line); font-size:14px; }
+  .prow:last-child { border-bottom:0; } .prow .nm { flex:1; min-width:0; } .prow .nm b { font-weight:600; }
+  .prow .sub { color:var(--mute); font-size:12px; display:block; }
+  .prow .tm { font-size:13px; color:var(--mute); text-align:right; white-space:nowrap; }
+  .edit { background:#f3eee6; border-radius:10px; padding:7px 11px; font-size:12.5px; font-weight:600; color:var(--g700); flex:none; }
+  .wtbl { overflow-x:auto; margin:0 -8px; padding:0 8px; }
+  .wtbl table { border-collapse:separate; border-spacing:3px; width:100%; font-size:13px; }
+  .wtbl th { font-size:11px; color:var(--mute); font-weight:600; padding:2px 0 4px; text-align:center; line-height:1.3; }
+  .wtbl th b { display:block; font-size:14px; color:var(--ink); } .wtbl th.td b, .wtbl th.td { color:var(--leafD); }
+  .wtbl td { text-align:center; padding:0; }
+  .wtbl td.nm { text-align:left; position:sticky; left:0; background:#fff; font-weight:600; padding:0 6px 0 2px; white-space:nowrap; max-width:74px; overflow:hidden; text-overflow:ellipsis; z-index:1; font-size:13px; }
+  .wtbl tr.dh td { text-align:left; font-size:12px; color:var(--leafD); font-weight:700; padding:12px 2px 2px; }
+  .cell { width:100%; min-width:34px; height:34px; padding:0; border-radius:9px; color:#fff; font-weight:700; font-size:12.5px; background:#8a7a6e; }
+  .cell.sc-none { background:#f3eee6; color:#c3b8ab; } .cell.td { box-shadow:0 0 0 2px var(--leaf); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:var(--mute); margin-top:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; } .legend .mini { min-width:28px; height:20px; font-size:11px; }
+  .stt { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; flex:none; }
+  .s-ok { background:var(--okbg); color:var(--ok); } .s-late { background:#fbf0d9; color:#a3772f; } .s-forgot { background:#efe7dd; color:#6b5444; }
+  .s-abs { background:var(--redbg); color:var(--red); } .s-off { background:#f3eee6; color:#9a8e82; } .s-wait { background:#f3eee6; color:#6b5444; } .s-chk { background:#ece6f3; color:#6d5a8c; }
+  .hrow { padding:11px 2px; border-bottom:1px solid var(--line); } .hrow:last-child { border-bottom:0; }
+  .hrow .top { display:flex; align-items:center; gap:10px; } .hrow .top b { flex:1; font-size:14px; font-weight:600; min-width:0; }
+  .hrow .tm { font-size:12.5px; color:var(--mute); margin-top:3px; padding-left:46px; }
+  .hrow .tm em { font-style:normal; color:var(--red); font-weight:600; }
+  .filt { display:flex; gap:6px; overflow-x:auto; margin:12px 0 2px; padding-bottom:2px; }
+  .filt button { border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:600; white-space:nowrap; color:var(--ink); }
+  .filt button.on { background:var(--g800); color:#fff; border-color:var(--g800); }
+  .sum4 { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:4px 0; }
+  .sum4 div { background:#faf7f2; border-radius:12px; padding:9px 2px; text-align:center; } .sum4 b { display:block; font-size:19px; line-height:1.2; } .sum4 span { font-size:11px; color:var(--mute); }
+  .pick { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:4px 0 14px; }
+  .pick button { height:56px; border-radius:14px; color:#fff; font-weight:700; font-size:15px; background:#8a7a6e; line-height:1.15; }
+  .pick button small { display:block; font-size:10px; font-weight:500; opacity:.85; }
+  .pick button.cur { box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+  .mgrcard { display:flex; align-items:center; gap:12px; background:linear-gradient(160deg,var(--g700),var(--g900)); color:#fff; border-radius:var(--r); padding:16px; margin:0 0 14px; width:100%; text-align:left; box-shadow:var(--shadow); }
+  .mgrcard b { display:block; font-size:16px; } .mgrcard span { font-size:12.5px; opacity:.8; } .mgrcard i { margin-left:auto; font-style:normal; font-size:22px; }
+  /* สีกะให้ชนะสีพื้นของ .mini/.cell/.pick */
+  .sc-A.sc-A { background:#c98a2e; } .sc-D.sc-D { background:#4f6b2a; } .sc-B.sc-B { background:#6b5444; } .sc-C.sc-C { background:#8a5a3c; } .sc-PT3.sc-PT3 { background:#7d9a2e; } .sc-OFF.sc-OFF { background:#a89c90; } .sc-ลา.sc-ลา { background:#c4553f; } .sc-PT1.sc-PT1 { background:#7d9a2e; } .sc-PT2.sc-PT2 { background:#7d9a2e; }
+  .empty { color:var(--mute); font-size:14px; padding:10px 0; }
 </style>
 </head>
 <body>
@@ -214,6 +277,7 @@
   <div class="wrap">
     <!-- หน้าหลัก -->
     <section id="t-home">
+      <button class="mgrcard hidden" id="mgrCard"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>หน้าผู้จัดการ</b><span>ภาพรวมวันนี้ · ตารางกะ · ประวัติเข้างาน · คำขอ</span></div><i>›</i></button>
       <div class="card">
         <h2>กะวันนี้ <span class="pill p-wait" id="statusPill"><span class="dot"></span><span id="statusTxt">ยังไม่เข้างาน</span></span></h2>
         <div class="shift">
@@ -273,34 +337,6 @@
       </div>
     </section>
 
-    <!-- ผู้จัดการ -->
-    <section id="t-mgr" class="hidden">
-      <div class="card">
-        <h2>ภาพรวมวันนี้ <span class="mute" id="mgrDate"></span></h2>
-        <div class="kpi">
-          <div class="k k1"><b id="cSch">-</b><span>มีกะวันนี้</span></div>
-          <div class="k k2"><b id="cIn">-</b><span>เข้างานแล้ว</span></div>
-          <div class="k k3"><b id="cOut">-</b><span>ออกงานแล้ว</span></div>
-          <div class="k k4"><b id="cNot">-</b><span>ยังไม่เข้างาน</span></div>
-        </div>
-        <p class="mute" id="cLeave" style="margin:12px 0"></p>
-        <button class="ghost" id="mgrRefresh">อัปเดตข้อมูล</button>
-      </div>
-      <div class="card">
-        <h2>คำขอรออนุมัติ <span class="badge hidden" id="pendN"></span></h2>
-        <div id="mgrPend"></div>
-      </div>
-      <div class="card">
-        <h2>พนักงานวันนี้</h2>
-        <div id="mgrStaff"></div>
-      </div>
-      <div class="card">
-        <h2>ตารางกะทุกคน</h2>
-        <div class="seg"><button class="ghost" id="wkPrev">◀ ก่อนหน้า</button><button class="ghost" id="wkNext">ถัดไป ▶</button></div>
-        <p class="mute" style="margin:0">แตะช่องเพื่อเปลี่ยนกะ — บันทึกลงตารางทันที</p>
-        <div class="grid" id="mgrGrid"></div>
-      </div>
-    </section>
   </div>
 
   <nav class="tabs">
@@ -309,6 +345,75 @@
     <button class="tab" data-t="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>คำขอ</button>
     <button class="tab hidden" data-t="mgr" id="tabMgr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>ผู้จัดการ<span class="badge hidden" id="tabBadge"></span></button>
   </nav>
+</div>
+
+
+<!-- หน้าผู้จัดการ (แยกจากหน้าลงเวลา) -->
+<div id="mgrApp" class="hidden">
+  <div class="mhero">
+    <div class="mtop"><img class="hlogo" id="mlogo" alt="Roti de Forest"><button class="mback" id="mBack">‹ หน้าลงเวลา</button></div>
+    <div class="mtitle" id="mTitle">ภาพรวมวันนี้</div>
+    <div class="msub" id="mSub"></div>
+  </div>
+  <div class="mwrap">
+    <!-- วันนี้ -->
+    <section id="m-today">
+      <div class="card">
+        <div class="kpi">
+          <div class="k k1"><b id="cSch">-</b><span>มีกะวันนี้</span></div>
+          <div class="k k2"><b id="cIn">-</b><span>เข้างานแล้ว</span></div>
+          <div class="k k3"><b id="cOut">-</b><span>ออกงานแล้ว</span></div>
+          <div class="k k4"><b id="cNot">-</b><span>ยังไม่เข้างาน</span></div>
+        </div>
+        <p class="mute" id="cLeave" style="margin:12px 0 10px"></p>
+        <button class="ghost" id="mgrRefresh">อัปเดตข้อมูล</button>
+      </div>
+      <div class="card" id="todayList"></div>
+    </section>
+    <!-- ตารางกะ -->
+    <section id="m-sched" class="hidden">
+      <div class="card">
+        <div class="seg2"><button class="on" data-m="day">รายวัน</button><button data-m="week">ทั้งสัปดาห์</button></div>
+        <div class="wknav"><button id="wkPrev">‹</button><div class="lbl" id="wkLbl"></div><button id="wkNext">›</button></div>
+        <div class="dstrip" id="dStrip"></div>
+        <div id="schedBody"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+    <!-- ประวัติ -->
+    <section id="m-hist" class="hidden">
+      <div class="card">
+        <div class="seg2"><button class="on" data-h="day">รายวัน</button><button data-h="person">รายคน</button></div>
+        <div id="hDayCtl"><div class="wknav"><button id="hPrev">‹</button><div class="lbl"><span id="hLbl"></span><small>แตะเพื่อเลือกวันที่</small><input type="date" id="hDate"></div><button id="hNext">›</button></div></div>
+        <div id="hPerCtl" class="hidden">
+          <select id="hEmp"></select>
+          <div class="filt" id="hRange"><button data-r="7" class="on">7 วันล่าสุด</button><button data-r="15">15 วัน</button><button data-r="31">31 วัน</button></div>
+        </div>
+        <div class="sum4" id="hSum"></div>
+        <div class="filt" id="hFilt"></div>
+        <div id="hList"><div class="empty">กำลังโหลด…</div></div>
+      </div>
+    </section>
+    <!-- คำขอ -->
+    <section id="m-req" class="hidden">
+      <div class="card"><h2>คำขอรออนุมัติ</h2><div id="mgrPend"></div></div>
+    </section>
+  </div>
+  <nav class="tabs">
+    <button class="tab on" data-m="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>วันนี้</button>
+    <button class="tab" data-m="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ตารางกะ</button>
+    <button class="tab" data-m="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>ประวัติ</button>
+    <button class="tab" data-m="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg>คำขอ<span class="badge hidden" id="mBadge"></span></button>
+  </nav>
+</div>
+
+<!-- เลือกกะ (ผู้จัดการ) -->
+<div class="sheet-bg" id="pickBg"></div>
+<div class="sheet" id="pickSheet">
+  <div class="grab"></div>
+  <h3 id="pickTitle"></h3>
+  <div class="pick" id="pickBtns"></div>
+  <button class="ghost" id="pickClose">ปิด</button>
 </div>
 
 <!-- แผ่นคำขอ -->
@@ -542,53 +647,201 @@ async function sendReq() {
   if (x.ok) { toast('✓ ส่งคำขอแล้ว รอผู้จัดการอนุมัติ', true); closeSheet(); refreshMe(); } else toast(x.msg);
 }
 
-// ---------- ผู้จัดการ ----------
+// ---------- หน้าผู้จัดการ ----------
+let mg = null, mgDay = '', mgMode = 'day', mTab = 'today', hMode = 'day', hDate = '', hEmp = '', hRange = 7, hFilter = 'all', hData = null;
+const TH_SD = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+const keyDate = (k) => new Date(k + 'T12:00:00+07:00');
+const dShort = (k) => { const d = keyDate(k); return d.getUTCDate() + ' ' + TH_M[d.getUTCMonth()]; };
+const dLong = (k) => { const d = keyDate(k); return 'วัน' + TH_D[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + TH_M[d.getUTCMonth()] + ' ' + (d.getUTCFullYear() + 543); };
+const shiftLabel = (c) => c === 'OFF' ? 'วันหยุด' : c === 'ลา' ? 'ลา' : !c ? 'ยังไม่ใส่กะ' : 'กะ ' + c;
+const mini = (c) => '<span class="mini sc-' + esc(c || 'none') + '">' + esc(c || '–') + '</span>';
+const STT = { 'ปกติ': 's-ok', 'สาย': 's-late', 'ลืมกด': 's-forgot', 'ขาด': 's-abs', 'หยุด': 's-off', 'ลา': 's-off', 'ไม่มีกะ': 's-off', 'ยังไม่เข้า': 's-wait', 'ตรวจสอบ': 's-chk' };
+
+function openMgr() {
+  $('app').classList.add('hidden'); $('mgrApp').classList.remove('hidden');
+  mTabGo(mTab); loadMgr();
+}
+function closeMgr() { $('mgrApp').classList.add('hidden'); $('app').classList.remove('hidden'); window.scrollTo(0, 0); }
+function mTabGo(t) {
+  mTab = t;
+  ['today', 'sched', 'hist', 'req'].forEach(x => $('m-' + x).classList.toggle('hidden', x !== t));
+  document.querySelectorAll('#mgrApp .tab').forEach(b => b.classList.toggle('on', b.dataset.m === t));
+  $('mTitle').textContent = { today: 'ภาพรวมวันนี้', sched: 'ตารางกะพนักงาน', hist: 'ประวัติการเข้างาน', req: 'คำขอรออนุมัติ' }[t];
+  window.scrollTo(0, 0);
+  if (t === 'hist' && !hData) loadHist();
+}
+
 async function loadMgr() {
   $('mgrRefresh').disabled = true; $('mgrRefresh').textContent = 'กำลังโหลด…';
   try {
     const r = await api('mgr', wkFrom ? { from: wkFrom } : {});
     if (!r.ok) { toast(r.msg); return; }
-    wkFrom = r.sched.from;
-    $('mgrDate').textContent = r.today;
-    $('cSch').textContent = r.counts.scheduled; $('cIn').textContent = r.counts.in;
-    $('cOut').textContent = r.counts.out; $('cNot').textContent = r.counts.notIn;
-    $('cLeave').textContent = 'พนักงานทั้งหมด ' + r.total + ' คน' + (r.counts.leave ? ' · ลาวันนี้ ' + r.counts.leave + ' คน' : '');
-    const n = r.pending.length;
-    ['pendN', 'tabBadge'].forEach(id => { $(id).textContent = n; $(id).classList.toggle('hidden', !n); });
-    $('mgrPend').innerHTML = n ? r.pending.map(p =>
-      '<div class="pend"><b>' + esc(p.name) + '</b> <span class="mute">' + esc(p.code) + '</span><br>' + esc(p.text) +
-      '<br><span class="mute">เหตุผล: ' + esc(p.reason) + '</span><div class="two">' +
-      '<button class="ok-b" data-k="' + p.kind + '" data-row="' + p.row + '" data-d="อนุมัติ">อนุมัติ</button>' +
-      '<button class="no-b" data-k="' + p.kind + '" data-row="' + p.row + '" data-d="ไม่อนุมัติ">ไม่อนุมัติ</button></div></div>').join('')
-      : '<span class="mute">ไม่มีคำขอค้าง</span>';
-    $('mgrStaff').innerHTML = r.staff.length ? r.staff.map(x =>
-      '<div class="srow"><span><span class="' + chipCls(x.shift) + '" style="min-width:38px;height:26px;font-size:12px;border-radius:8px;display:inline-flex;margin-right:8px">' + esc(x.shift) + '</span>' + esc(x.name) + '</span>' +
-      '<span class="' + (x.logs.length ? '' : 'late') + '">' + (x.logs.length ? esc(x.logs.join(' · ')) : 'ยังไม่กด') + '</span></div>').join('')
-      : '<span class="mute">วันนี้ไม่มีพนักงานในตาราง</span>';
-    const opts = (cur) => '<option value=""></option>' + r.shiftCodes.map(c => '<option' + (c === cur ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
-    $('mgrGrid').innerHTML = '<table><tr><th>พนักงาน</th>' + r.sched.days.map(d => '<th>' + esc(d.label) + '</th>').join('') + '</tr>' +
-      r.sched.rows.map(row => '<tr><td>' + esc(row.name) + '</td>' + row.cells.map((c, i) =>
-        '<td><select data-code="' + esc(row.code) + '" data-date="' + r.sched.days[i].key + '">' + opts(c) + '</select></td>').join('') + '</tr>').join('') + '</table>';
-    $('mgrGrid').querySelectorAll('select').forEach(sel => sel.onchange = async () => {
-      sel.disabled = true;
-      const x = await api('setShift', { code: sel.dataset.code, date: sel.dataset.date, shift: sel.value }).catch(() => ({ ok: false, msg: 'เชื่อมต่อไม่ได้' }));
-      sel.disabled = false; x.ok ? toast('✓ บันทึกกะแล้ว', true) : toast(x.msg);
-    });
-    $('mgrPend').querySelectorAll('button[data-row]').forEach(b => b.onclick = async () => {
-      b.disabled = true;
-      const x = await api('approve', { kind: b.dataset.k, row: Number(b.dataset.row), decision: b.dataset.d }).catch(() => ({ ok: false, msg: 'เชื่อมต่อไม่ได้' }));
-      if (x.ok) { toast('✓ ' + b.dataset.d + 'แล้ว', true); loadMgr(); } else { toast(x.msg); b.disabled = false; }
-    });
+    mg = r; wkFrom = r.sched.from;
+    const days = r.sched.days.map(d => d.key);
+    if (!days.includes(mgDay)) mgDay = days.includes(r.todayKey) ? r.todayKey : days[0];
+    $('mSub').textContent = dLong(r.todayKey || todayKey()) + ' · พนักงาน ' + r.total + ' คน';
+    renderToday(); renderSchedMgr(); renderPend();
   } catch (e) { toast(e.message || 'โหลดไม่สำเร็จ'); }
   finally { $('mgrRefresh').disabled = false; $('mgrRefresh').textContent = 'อัปเดตข้อมูล'; }
 }
 
-// ---------- แท็บ ----------
+function renderToday() {
+  const r = mg;
+  $('cSch').textContent = r.counts.scheduled; $('cIn').textContent = r.counts.in;
+  $('cOut').textContent = r.counts.out; $('cNot').textContent = r.counts.notIn;
+  $('cLeave').textContent = r.counts.leave ? 'ลาวันนี้ ' + r.counts.leave + ' คน' : 'วันนี้ไม่มีคนลา';
+  const G = [['notin', 'ยังไม่เข้างาน'], ['work', 'กำลังทำงาน'], ['done', 'ออกงานแล้ว'], ['extra', 'ลงเวลานอกตาราง']];
+  const html = G.map(([k, t]) => {
+    const list = r.staff.filter(x => (x.state || (x.logs.length ? 'work' : 'notin')) === k);
+    if (!list.length) return '';
+    return '<div class="grp"><h4>' + t + '<span class="n">' + list.length + ' คน</span></h4>' + list.map(x =>
+      '<div class="prow">' + mini(x.shift === '-' ? '' : x.shift) + '<div class="nm"><b>' + esc(x.name) + '</b><span class="sub">' + esc(x.dept || '') + '</span></div>' +
+      '<div class="tm' + (k === 'notin' ? ' late' : '') + '">' + (k === 'notin' ? 'ยังไม่กด' : (x.inT ? 'เข้า ' + esc(x.inT) : '') + (x.outT ? '<br>ออก ' + esc(x.outT) : '')) + '</div></div>').join('') + '</div>';
+  }).join('');
+  $('todayList').innerHTML = html || '<div class="empty">วันนี้ยังไม่มีพนักงานในตาราง</div>';
+}
+
+function renderSchedMgr() {
+  const r = mg, days = r.sched.days, t = r.todayKey || todayKey();
+  document.querySelectorAll('#m-sched .seg2 button').forEach(b => b.classList.toggle('on', b.dataset.m === mgMode));
+  $('wkLbl').innerHTML = dShort(days[0].key) + ' – ' + dShort(days[6].key) + '<small>' + (days.some(d => d.key === t) ? 'สัปดาห์นี้' : 'จันทร์ – อาทิตย์') + '</small>';
+  $('dStrip').classList.toggle('hidden', mgMode !== 'day');
+  $('dStrip').innerHTML = days.map(d => { const x = keyDate(d.key);
+    return '<button data-k="' + d.key + '" class="' + (d.key === mgDay ? 'on ' : '') + (d.key === t ? 'td' : '') + '"><span>' + TH_SD[x.getUTCDay()] + '</span><b>' + x.getUTCDate() + '</b></button>'; }).join('');
+  $('dStrip').querySelectorAll('button').forEach(b => b.onclick = () => { mgDay = b.dataset.k; renderSchedMgr(); });
+  const rows = r.sched.rows, info = r.shiftInfo || {};
+  if (mgMode === 'day') {
+    const i = days.findIndex(d => d.key === mgDay), by = {};
+    rows.forEach(row => { const c = row.cells[i] || ''; (by[c] = by[c] || []).push(row); });
+    const order = r.shiftCodes.filter(c => by[c]).concat(by[''] ? [''] : []);
+    $('schedBody').innerHTML = '<div class="mute" style="font-size:13px;margin:8px 0 2px">' + dLong(mgDay) + ' · มีกะ ' +
+      rows.filter(x => { const c = x.cells[i]; return c && c !== 'OFF' && c !== 'ลา'; }).length + ' คน</div>' +
+      order.map(c => '<div class="grp"><h4>' + mini(c) + ' ' + shiftLabel(c) + (info[c] && info[c].time ? ' <span class="mute" style="font-weight:500;font-size:12px">' + esc(info[c].time) + '</span>' : '') + '<span class="n">' + by[c].length + ' คน</span></h4>' +
+        by[c].map(row => '<div class="prow"><div class="nm"><b>' + esc(row.full || row.name) + '</b><span class="sub">' + esc(row.dept || '') + '</span></div><button class="edit" data-code="' + esc(row.code) + '" data-date="' + mgDay + '">เปลี่ยน</button></div>').join('') + '</div>').join('');
+  } else {
+    let html = '<div class="wtbl"><table><tr><th></th>' + days.map(d => { const x = keyDate(d.key);
+      return '<th class="' + (d.key === t ? 'td' : '') + '">' + TH_SD[x.getUTCDay()] + '<b>' + x.getUTCDate() + '</b></th>'; }).join('') + '</tr>';
+    let dept = null;
+    rows.slice().sort((a, b) => (a.dept || '').localeCompare(b.dept || '', 'th')).forEach(row => {
+      if (row.dept !== dept) { dept = row.dept; html += '<tr class="dh"><td colspan="8">' + esc(dept || 'ไม่ระบุแผนก') + '</td></tr>'; }
+      html += '<tr><td class="nm">' + esc(row.name) + '</td>' + row.cells.map((c, i) =>
+        '<td><button class="cell sc-' + esc(c || 'none') + (days[i].key === t ? ' td' : '') + '" data-code="' + esc(row.code) + '" data-date="' + days[i].key + '">' + esc(c || '+') + '</button></td>').join('') + '</tr>';
+    });
+    $('schedBody').innerHTML = html + '</table></div>';
+  }
+  $('schedBody').querySelectorAll('[data-code]').forEach(b => b.onclick = () => openPick(b.dataset.code, b.dataset.date));
+  $('legend').innerHTML = r.shiftCodes.map(c => '<span>' + mini(c) + esc(info[c] && info[c].time ? info[c].time : (info[c] ? info[c].name : ''))  + '</span>').join('');
+}
+
+function openPick(code, date) {
+  const row = mg.sched.rows.find(x => x.code === code), i = mg.sched.days.findIndex(d => d.key === date);
+  const cur = row ? row.cells[i] || '' : '', info = mg.shiftInfo || {};
+  $('pickTitle').textContent = (row ? (row.full || row.name) : code) + ' · ' + dLong(date);
+  $('pickBtns').innerHTML = mg.shiftCodes.concat(['']).map(c =>
+    '<button class="sc-' + esc(c || 'none') + (c === cur ? ' cur' : '') + '" data-s="' + esc(c) + '"' + (c ? '' : ' style="background:#f3eee6;color:#6b5444"') + '>' + esc(c || 'ล้าง') +
+    '<small>' + esc(c ? (info[c] && info[c].time && info[c].time.indexOf(',') < 0 ? info[c].time : (info[c] ? info[c].name : '')) : 'ไม่มีกะ') + '</small></button>').join('');
+  $('pickBtns').querySelectorAll('button').forEach(b => b.onclick = async () => {
+    const s = b.dataset.s; if (s === cur) return closePick();
+    $('pickBtns').querySelectorAll('button').forEach(x => x.disabled = true);
+    const x = await api('setShift', { code, date, shift: s }).catch(() => ({ ok: false, msg: 'เชื่อมต่อไม่ได้' }));
+    if (x.ok) { if (row) row.cells[i] = s; toast('✓ ' + (row ? row.name : code) + ' → ' + shiftLabel(s), true); closePick(); renderSchedMgr(); }
+    else { toast(x.msg); $('pickBtns').querySelectorAll('button').forEach(y => y.disabled = false); }
+  });
+  $('pickBg').classList.add('show'); $('pickSheet').classList.add('show');
+}
+function closePick() { $('pickBg').classList.remove('show'); $('pickSheet').classList.remove('show'); }
+
+function renderPend() {
+  const n = mg.pending.length;
+  ['mBadge', 'tabBadge'].forEach(id => { if ($(id)) { $(id).textContent = n; $(id).classList.toggle('hidden', !n); } });
+  $('mgrPend').innerHTML = n ? mg.pending.map(p =>
+    '<div class="pend"><b>' + esc(p.name) + '</b> <span class="mute">' + esc(p.code) + '</span><br>' + esc(p.text) +
+    '<br><span class="mute">เหตุผล: ' + esc(p.reason) + '</span><div class="two">' +
+    '<button class="ok-b" data-k="' + p.kind + '" data-row="' + p.row + '" data-d="อนุมัติ">อนุมัติ</button>' +
+    '<button class="no-b" data-k="' + p.kind + '" data-row="' + p.row + '" data-d="ไม่อนุมัติ">ไม่อนุมัติ</button></div></div>').join('')
+    : '<div class="empty">ไม่มีคำขอค้าง</div>';
+  $('mgrPend').querySelectorAll('button[data-row]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const x = await api('approve', { kind: b.dataset.k, row: Number(b.dataset.row), decision: b.dataset.d }).catch(() => ({ ok: false, msg: 'เชื่อมต่อไม่ได้' }));
+    if (x.ok) { toast('✓ ' + b.dataset.d + 'แล้ว', true); loadMgr(); } else { toast(x.msg); b.disabled = false; }
+  });
+}
+
+// ----- ประวัติการเข้างาน -----
+async function loadHist() {
+  const t = todayKey(); if (!hDate) hDate = t;
+  document.querySelectorAll('#m-hist .seg2 button').forEach(b => b.classList.toggle('on', b.dataset.h === hMode));
+  $('hDayCtl').classList.toggle('hidden', hMode !== 'day'); $('hPerCtl').classList.toggle('hidden', hMode !== 'person');
+  $('hLbl').textContent = hDate === t ? 'วันนี้ · ' + dShort(hDate) : dLong(hDate);
+  $('hDate').value = hDate; $('hDate').max = t; $('hNext').disabled = hDate >= t;
+  $('hList').innerHTML = '<div class="empty">กำลังโหลด…</div>'; $('hSum').innerHTML = ''; $('hFilt').innerHTML = '';
+  let req;
+  if (hMode === 'day') req = { date: hDate };
+  else { if (!hEmp && hData && hData.emps.length) hEmp = hData.emps[0].code; if (!hEmp) { const f = await api('history', { date: t }); hData = f; hEmp = (f.emps[0] || {}).code || ''; fillEmp(f.emps); }
+    req = { code: hEmp, from: addDays(t, -(hRange - 1)), to: t }; }
+  try {
+    const r = await api('history', req);
+    if (!r.ok) { $('hList').innerHTML = '<div class="empty">' + esc(r.msg) + '</div>'; return; }
+    hData = r; fillEmp(r.emps); renderHist();
+  } catch (e) { $('hList').innerHTML = '<div class="empty">โหลดไม่สำเร็จ ลองใหม่</div>'; }
+}
+function fillEmp(list) {
+  if (!list || $('hEmp').options.length) return;
+  $('hEmp').innerHTML = list.map(e => '<option value="' + esc(e.code) + '">' + esc(e.name) + ' · ' + esc(e.dept || '') + '</option>').join('');
+  if (hEmp) $('hEmp').value = hEmp;
+}
+function renderHist() {
+  const r = hData, rows = r.rows, work = rows.filter(x => !['หยุด', 'ลา', 'ไม่มีกะ'].includes(x.status));
+  const c = (s) => rows.filter(x => x.status === s).length;
+  if (hMode === 'day') {
+    $('hSum').innerHTML = [['ปกติ', c('ปกติ')], ['สาย', c('สาย')], ['ลืมกด', c('ลืมกด')], ['ขาด', c('ขาด') + c('ยังไม่เข้า')]].map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+  } else {
+    const late = rows.reduce((a, x) => a + (x.late || 0), 0), fg = rows.reduce((a, x) => a + (x.forgot || 0), 0);
+    $('hSum').innerHTML = [['วันมาทำงาน', work.filter(x => x.status !== 'ขาด' && x.status !== 'ยังไม่เข้า').length], ['สายรวม (นาที)', late], ['ลืมกด (ครั้ง)', fg], ['ขาด (วัน)', c('ขาด')]].map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('');
+  }
+  const F = [['all', 'ทั้งหมด'], ['ปกติ', 'ปกติ'], ['สาย', 'สาย'], ['ลืมกด', 'ลืมกด'], ['ขาด', 'ขาด'], ['หยุด', 'หยุด/ลา']];
+  $('hFilt').innerHTML = F.map(([k, t]) => '<button data-f="' + k + '" class="' + (k === hFilter ? 'on' : '') + '">' + t + '</button>').join('');
+  $('hFilt').querySelectorAll('button').forEach(b => b.onclick = () => { hFilter = b.dataset.f; renderHist(); });
+  let list = rows.filter(x => hFilter === 'all' || x.status === hFilter || (hFilter === 'ขาด' && x.status === 'ยังไม่เข้า') || (hFilter === 'หยุด' && ['หยุด', 'ลา'].includes(x.status)));
+  if (hMode === 'person') list = list.slice().reverse();
+  else { const rank = { 'ขาด': 0, 'ยังไม่เข้า': 1, 'สาย': 2, 'ลืมกด': 3, 'ตรวจสอบ': 4, 'ปกติ': 5, 'ลา': 6, 'หยุด': 7, 'ไม่มีกะ': 8 };
+    list = list.slice().sort((a, b) => (rank[a.status] - rank[b.status]) || a.name.localeCompare(b.name, 'th')); }
+  $('hList').innerHTML = list.length ? list.map(x => {
+    const tm = (x.segs || []).map(g => {
+      const bits = [];
+      if (g.inT || g.outT) bits.push((x.segs.length > 1 && g.label ? g.label + ': ' : '') + 'เข้า ' + (g.inT || '<em>ไม่กด</em>') + ' · ออก ' + (g.outT || '<em>ไม่กด</em>'));
+      if (g.late) bits.push('<em>สาย ' + g.late + ' น.</em>');
+      if (g.early) bits.push('กลับก่อน ' + g.early + ' น.');
+      return bits.join(' · ');
+    }).filter(Boolean).join('<br>');
+    const title = hMode === 'day' ? esc(x.name) + ' <span class="mute" style="font-weight:400;font-size:12px">' + esc(x.dept || '') + '</span>' : esc(dLong(x.key));
+    return '<div class="hrow"><div class="top">' + mini(x.shift) + '<b>' + title + '</b><span class="stt ' + (STT[x.status] || 's-off') + '">' + esc(x.status) + '</span></div>' +
+      (tm ? '<div class="tm">' + tm + '</div>' : '') + '</div>';
+  }).join('') : '<div class="empty">ไม่มีรายการ</div>';
+}
+function bindMgr() {
+  $('mBack').onclick = closeMgr;
+  $('mlogo').src = document.querySelector('.logo').src;
+  $('mgrRefresh').onclick = loadMgr;
+  document.querySelectorAll('#mgrApp .tab').forEach(b => b.onclick = () => mTabGo(b.dataset.m));
+  document.querySelectorAll('#m-sched .seg2 button').forEach(b => b.onclick = () => { mgMode = b.dataset.m; renderSchedMgr(); });
+  $('wkPrev').onclick = () => { wkFrom = addDays(wkFrom, -7); mgDay = addDays(mgDay, -7); loadMgr(); };
+  $('wkNext').onclick = () => { wkFrom = addDays(wkFrom, 7); mgDay = addDays(mgDay, 7); loadMgr(); };
+  $('pickClose').onclick = closePick; $('pickBg').onclick = closePick;
+  document.querySelectorAll('#m-hist .seg2 button').forEach(b => b.onclick = () => { hMode = b.dataset.h; hFilter = 'all'; loadHist(); });
+  $('hPrev').onclick = () => { hDate = addDays(hDate, -1); loadHist(); };
+  $('hNext').onclick = () => { if (hDate < todayKey()) { hDate = addDays(hDate, 1); loadHist(); } };
+  $('hDate').onchange = () => { if ($('hDate').value) { hDate = $('hDate').value; loadHist(); } };
+  $('hEmp').onchange = () => { hEmp = $('hEmp').value; loadHist(); };
+  $('hRange').querySelectorAll('button').forEach(b => b.onclick = () => { hRange = Number(b.dataset.r); $('hRange').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadHist(); });
+}
+
+// ---------- แท็บ (หน้าลงเวลา) ----------
 function showTab(t) {
-  ['home', 'sched', 'req', 'mgr'].forEach(x => $('t-' + x).classList.toggle('hidden', x !== t));
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  if (t === 'mgr') return openMgr();
+  ['home', 'sched', 'req'].forEach(x => $('t-' + x).classList.toggle('hidden', x !== t));
+  document.querySelectorAll('#app .tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   window.scrollTo(0, 0);
-  if (t === 'mgr') loadMgr();
 }
 
 // ---------- เริ่มต้น ----------
@@ -633,17 +886,18 @@ async function start() {
     $('inBtn').onclick = () => clock('in');
     $('outBtn').onclick = () => clock('out');
 
-    document.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.t));
+    document.querySelectorAll('#app .tab').forEach(b => b.onclick = () => showTab(b.dataset.t));
     document.querySelectorAll('.rq').forEach(b => b.onclick = () => openSheet(b.dataset.k));
     $('rqShift').innerHTML = (me.shiftCodes || []).filter(c => c !== 'ลา').map(c => '<option>' + esc(c) + '</option>').join('');
     $('rqSend').onclick = sendReq; $('rqCancel').onclick = closeSheet; $('sheetBg').onclick = closeSheet;
 
     if (me.manager) {
-      $('tabMgr').classList.remove('hidden');
-      $('mgrRefresh').onclick = loadMgr;
-      $('wkPrev').onclick = () => { wkFrom = addDays(wkFrom, -7); loadMgr(); };
-      $('wkNext').onclick = () => { wkFrom = addDays(wkFrom, 7); loadMgr(); };
-      api('mgr').then(x => { if (x.ok && x.pending.length) { $('tabBadge').textContent = x.pending.length; $('tabBadge').classList.remove('hidden'); } }).catch(() => {});
+      $('tabMgr').classList.remove('hidden'); $('mgrCard').classList.remove('hidden');
+      $('mgrCard').onclick = openMgr;
+      bindMgr();
+      const q = new URLSearchParams(location.search), st = q.get('liff.state') || '';
+      if (q.get('page') === 'mgr' || st.indexOf('page=mgr') >= 0) openMgr();
+      else api('mgr').then(x => { if (x.ok && x.pending.length) { $('tabBadge').textContent = x.pending.length; $('tabBadge').classList.remove('hidden'); } }).catch(() => {});
     }
   } catch (e) {
     $('splashSpin').classList.add('hidden');
